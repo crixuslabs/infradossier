@@ -1,0 +1,45 @@
+{
+  "format_version": "1.2",
+  "terraform_version": "1.9.8",
+  "planned_values": {
+    "root_module": {
+      "resources": [
+        {
+          "address": "aws_s3_bucket.logs",
+          "mode": "managed",
+          "type": "aws_s3_bucket",
+          "name": "logs",
+          "values": { "bucket": "acme-logs" }
+        }
+      ],
+      "child_modules": [
+        {
+          "address": "module.db",
+          "resources": [
+            {
+              "address": "module.db.aws_db_instance.this[0]",
+              "mode": "managed",
+              "type": "aws_db_instance",
+              "name": "this",
+              "index": 0,
+              "values": {
+                "engine": "mysql",
+                "storage_encrypted": true,
+                "publicly_accessible": false,
+                "backup_retention_period": 14,
+                "deletion_protection": true
+              }
+            },
+            {
+              "address": "module.db.data.aws_iam_policy_document.assume",
+              "mode": "data",
+              "type": "aws_iam_policy_document",
+              "name": "assume",
+              "values": {}
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

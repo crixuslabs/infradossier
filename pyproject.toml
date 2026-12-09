@@ -1,0 +1,50 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "infradossier"
+version = "0.1.0"
+description = "Generate a system documentation draft from Terraform and Kubernetes files, in English or Hungarian."
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+requires-python = ">=3.11"
+keywords = ["terraform", "kubernetes", "documentation", "nis2", "audit", "compliance"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Environment :: Console",
+  "Intended Audience :: System Administrators",
+  "Programming Language :: Python :: 3",
+  "Topic :: Security",
+  "Topic :: Software Development :: Documentation",
+]
+dependencies = ["python-hcl2>=8.2,<9", "PyYAML>=6.0"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.14"]
+
+[project.scripts]
+infradossier = "infradossier.cli:main"
+
+[project.urls]
+Source = "https://github.com/crixuslabs/infradossier"
+Issues = "https://github.com/crixuslabs/infradossier/issues"
+
+[tool.hatch.build.targets.sdist]
+exclude = ["/.github", "/tests"]
+
+[tool.ruff]
+line-length = 88
+target-version = "py311"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "W", "F", "I", "N", "UP", "B", "BLE", "SIM", "C4", "PTH", "RUF"]
+
+[tool.ruff.lint.per-file-ignores]
+"src/infradossier/i18n.py" = ["E501"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
